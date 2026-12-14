@@ -3,8 +3,9 @@
 # Статьи с наступившим published_at попадают в ленту. Время вне слотов выйдет в ближайший следующий запуск.
 name: rebuild-rss
 on:
-  schedule:
-    - cron: "5 7,12 * * *"
+  # Расписание остановлено 14.12.2026. Чтобы включить, верните:
+  # schedule:
+  #   - cron: "5 7,12 * * *"
   workflow_dispatch:
 permissions:
   contents: write
