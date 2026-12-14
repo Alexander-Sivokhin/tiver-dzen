@@ -37,7 +37,10 @@ def build_rss():
     items = []
     for a in live:
         link = f"{site.rstrip('/')}/articles/{a['slug']}"
-        cats = "".join(f"<category>{html.escape(t)}</category>" for t in a.get("tags", []))
+        # Дзен: обязательна одна рубрика сайта (первый тег); blogs_only — публикация только в канале,
+        # без этого тега материал уходит в «Новости» (news_only) и в канале не появляется.
+        tags = a.get("tags", [])
+        cats = f"<category>{html.escape(tags[0])}</category>" if tags else ""
         items.append(f"""
   <item>
     <title>{html.escape(a['title'])}</title>
@@ -46,6 +49,7 @@ def build_rss():
     <pubDate>{format_datetime(datetime.fromisoformat(a['published_at']))}</pubDate>
     <description>{html.escape(a['summary'])}</description>
     {cats}
+    <contentType>blogs_only</contentType>
     <enclosure url="{a['cover_url']}" type="image/jpeg"/>
     <content:encoded><![CDATA[<figure><img src="{a['cover_url']}"/></figure>{a['content_html']}]]></content:encoded>
   </item>""")
