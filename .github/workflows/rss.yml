@@ -1,9 +1,10 @@
 # Положить в .github/workflows/rss.yml репозитория, где лежит папка site/ (и включён GitHub Pages).
-# Каждые 30 минут пересобирает site/rss.xml: статьи с наступившим published_at попадают в ленту.
+# Пересобирает site/rss.xml в 07:05 и 12:05 UTC (10:05 и 15:05 МСК), сразу после слотов публикации.
+# Статьи с наступившим published_at попадают в ленту. Время вне слотов выйдет в ближайший следующий запуск.
 name: rebuild-rss
 on:
   schedule:
-    - cron: "*/30 * * * *"
+    - cron: "5 7,12 * * *"
   workflow_dispatch:
 permissions:
   contents: write
