@@ -1,0 +1,29 @@
+# Положить в .github/workflows/rss.yml репозитория, где лежит папка site/ (и включён GitHub Pages).
+# Каждые 30 минут пересобирает site/rss.xml: статьи с наступившим published_at попадают в ленту.
+name: rebuild-rss
+on:
+  schedule:
+    - cron: "*/30 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  rss:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build rss.xml
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          CHANNEL_TITLE: ${{ vars.CHANNEL_TITLE }}
+          CHANNEL_DESCRIPTION: ${{ vars.CHANNEL_DESCRIPTION }}
+        run: python tools/rss.py
+      - name: Commit if changed
+        run: |
+          git config user.name "rss-bot"
+          git config user.email "rss-bot@users.noreply.github.com"
+          git add site/rss.xml
+          git diff --cached --quiet || (git commit -m "rss: rebuild" && git push)
