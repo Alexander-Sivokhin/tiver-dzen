@@ -17,9 +17,9 @@ jobs:
           python-version: "3.12"
       - name: Build rss.xml
         env:
-          SITE_URL: ${{ vars.SITE_URL }}
-          CHANNEL_TITLE: ${{ vars.CHANNEL_TITLE }}
-          CHANNEL_DESCRIPTION: ${{ vars.CHANNEL_DESCRIPTION }}
+          SITE_URL: ${{ vars.SITE_URL || 'https://tivergroup.com' }}
+          CHANNEL_TITLE: ${{ vars.CHANNEL_TITLE || 'Тивер Групп: BIM для строительства' }}
+          CHANNEL_DESCRIPTION: ${{ vars.CHANNEL_DESCRIPTION || 'BIM-моделирование, АГР, плагины и семейства для проектировщиков, девелоперов и производителей' }}
         run: python tools/rss.py
       - name: Commit if changed
         run: |
